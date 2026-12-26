@@ -1,0 +1,9 @@
+{
+  "languages": {
+    "Python": {
+      // Relay's core is written by hand, so AI completions are off for Python here.
+      "show_edit_predictions": false,
+      "format_on_save": "on"
+    }
+  }
+}

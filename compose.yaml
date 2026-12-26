@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: relay
+      POSTGRES_PASSWORD: relay # local development only
+      POSTGRES_DB: relay
+    ports:
+      # 5433 on the host, so it doesn't clash with a Postgres you already run.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      # Postgres 18 images keep data in a versioned folder below this path.
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relay -d relay -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres-data:
